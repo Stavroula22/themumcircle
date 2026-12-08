@@ -1,4 +1,5 @@
-# The waitlist page moved into the book page. Permanent, so existing Pinterest pins keep working.
-/list            /matrescence-os/   301!
-/list/           /matrescence-os/   301!
-/list/*          /matrescence-os/   301!
+# The waitlist page moved into the book page. Permanent (301), so existing Pinterest pins keep working.
+# Not forced: the old /list/cover.jpg and /list/logo.png are still served, in case pins use them.
+/list      /matrescence-os/   301
+/list/     /matrescence-os/   301
+/list/*    /matrescence-os/   301
