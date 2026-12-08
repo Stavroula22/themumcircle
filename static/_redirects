@@ -1,0 +1,4 @@
+# The waitlist page moved into the book page. Permanent, so existing Pinterest pins keep working.
+/list            /matrescence-os/   301!
+/list/           /matrescence-os/   301!
+/list/*          /matrescence-os/   301!

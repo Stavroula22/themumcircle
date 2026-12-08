@@ -1,5 +1,6 @@
-# main = an exact copy of the live site as uploaded by drag and drop (Dec 2026).
-# No build step: the files are served as they are.
 [build]
-  publish = "."
-  command = ""
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

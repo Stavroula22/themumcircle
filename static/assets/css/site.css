@@ -1,0 +1,209 @@
+/* =========================================================
+   THE MUM CIRCLE — site layer (loads after base-from-live.css)
+   1. Fonts (self-hosted)   2. Brief palette + AA contrast
+   3. Shared header/footer  4. Homepage   5. Forms
+   6. Book page additions   7. Utility pages   8. Motion
+   ========================================================= */
+
+/* 1. FONTS ------------------------------------------------ */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300; font-display: swap; src: url("/fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/jost-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/jost-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/jost-latin-500-normal.woff2") format("woff2"); }
+
+/* 2. PALETTE (brief section 1) ----------------------------
+   forest on linen 10.9:1 · ink on linen 13.8:1 · ink-soft on linen 8.8:1
+   sage-light on forest 6.4:1 · forest on brass 4.6:1
+   Sage (#9CB69E / #7d8a65) is used for lines and ornaments only:
+   as text on linen it is 1.9:1 / 3.3:1, below AA. */
+:root {
+  --forest: #1F3A2E;
+  --linen: #F4F1EA;
+  --cream-bg: #F5EFE6;
+  --sage-line: #9CB69E;
+  --sage: #7d8a65;
+  --ink: #2a2318;
+  --ink-soft: #4a4235;
+  --brass: #B89968;
+  --brass-hover: #AD905F;   /* about 6% darker */
+  --brass-active: #A1865A;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+body { color: var(--ink); background: var(--linen); }
+h1, .h1, h2, .h2, h3, .h3 { color: var(--forest); }
+.hero, .author, footer { background: var(--forest); }
+
+/* text that used sage tones on linen → AA-safe tones */
+.voice-note p, .lede, .who-intro, .who-not, .inside-block .script-intro,
+.price-note, .close .signature, .faq-item .a, .expect-item .small-caps,
+.price-eyebrow, .small-caps, .diptych-col h3, .pillar h4 { color: var(--ink-soft); }
+.problem .pull, .line p, .line p.line-headline, .close p, .faq-item .q,
+.diptych-col p, .who-list li, .expect-item p, .pillar p, .price-amount,
+.inside-block .script-quote { color: var(--ink); }
+.eyebrow { color: var(--ink-soft); }
+.hero .eyebrow, .author .eyebrow, .hero .features { color: #B4C09E; }
+.divider, .who-list li::before { color: var(--sage); }
+.diptych-col h3, .faq-item, .faq-item:first-of-type, .expect-item + .expect-item,
+.pillar, .pillar:last-child { border-color: var(--sage-line); }
+.diptych-divider, .different .container::before { background: var(--sage-line); }
+.author p { color: #E4E9DC; }
+.book__title { color: var(--forest); }
+
+/* CTA: brass fill only; forest text keeps AA; hover darkens ~6%, nothing moves */
+.cta { background: var(--brass); color: var(--forest); font-weight: 500; transition: background-color 220ms ease; }
+.cta:hover { background: var(--brass-hover); opacity: 1; }
+.cta:active { background: var(--brass-active); }
+.cta:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+.hero .cta:focus-visible, .author .cta:focus-visible { outline-color: #F4F1EA; }
+a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+
+/* 3. SHARED HEADER + FOOTER -------------------------------- */
+.site-header { background: var(--linen); }
+.logo { color: var(--forest); }
+.logo-mark { color: var(--forest); }
+.logo-text { color: var(--forest); }
+
+footer.site-footer { padding: 72px 28px 48px; text-align: center; color: var(--linen); }
+.site-footer .footer-mark { display: inline-flex; align-items: center; gap: 12px; border: 0; color: var(--linen); }
+.site-footer .footer-mark svg { width: 28px; height: 28px; color: var(--linen); }
+footer .footer-url { opacity: 1; color: #B4C09E; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.site-footer .footer-mark span { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; letter-spacing: .04em; }
+.site-footer .ref { margin-top: 28px; }
+.footer-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin: 40px 0 0; padding: 0; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; }
+.footer-links a { color: var(--linen); border-bottom: 1px solid rgba(244,241,234,.35); }
+.footer-legal { margin: 36px auto 0; max-width: 60ch; font-size: .78rem; line-height: 1.6; color: #D9DED2; }
+.site-footer a:focus-visible { outline-color: var(--linen); }
+
+/* 4. HOMEPAGE ---------------------------------------------- */
+.home-hero { text-align: center; }
+.home-hero .ring-hero { width: 64px; height: 64px; margin: 0 auto 40px; color: #E4E9DC; }
+.home-hero h1 { font-style: italic; font-weight: 300; max-width: 20ch; margin: 0 auto .6em; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); line-height: 1.15; }
+.home-hero .features { margin-top: 8px; }
+.home-hero .hero-support { color: #E4E9DC; max-width: 56ch; margin: 2.2em auto 0; }
+
+.home-what h2 { text-align: center; }
+.home-what .pull { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 1.1rem + .9vw, 1.7rem); text-align: center; margin: 1.4em auto; color: var(--forest); }
+
+.paths { padding: var(--section-y) 28px; background: var(--cream-bg); border-top: 1px solid #E2DED3; border-bottom: 1px solid #E2DED3; }
+.paths-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; gap: 0; }
+.path { padding: 40px 0; border-top: 1px solid var(--sage-line); display: flex; flex-direction: column; }
+.path:last-child { border-bottom: 1px solid var(--sage-line); }
+.path-label { font-size: var(--fs-micro); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 18px; }
+.path h3 { font-style: normal; font-weight: 300; font-size: var(--fs-h3); margin: 0 0 .5em; }
+.path-title { position: relative; display: inline-block; padding-bottom: 6px; }
+.path-title::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sage); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease); }
+.path-price { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--forest); margin: 0 0 .9em; }
+.path p { color: var(--ink); }
+.path-link { margin-top: auto; padding-top: 22px; align-self: flex-start; display: inline-flex; gap: 10px; align-items: baseline; border-bottom: 0; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--forest); font-weight: 400; }
+.path-link .label { border-bottom: 1px solid var(--forest); padding-bottom: 2px; }
+.path-link .arrow { display: inline-block; transition: transform 300ms var(--ease); }
+.path-link:hover { opacity: 1; }
+.path-soon { margin-top: auto; padding-top: 22px; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+@media (hover: hover) {
+  .path:hover .path-title::after { transform: scaleX(1); }
+  .path:hover .path-link .arrow { transform: translateX(4px); }
+}
+.path:focus-within .path-title::after { transform: scaleX(1); }
+.path-link:focus-visible .arrow { transform: translateX(4px); }
+@media (min-width: 880px) {
+  .paths-grid { grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+  .path, .path:last-child { border-bottom: 1px solid var(--sage-line); }
+}
+
+.two-people { padding: var(--section-y) 28px; text-align: center; }
+.two-people p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.35; max-width: 30ch; margin: 0 auto; color: var(--forest); text-wrap: balance; }
+
+/* 5. FORMS -------------------------------------------------- */
+.waitlist { max-width: 520px; margin: 0 auto; text-align: left; }
+.waitlist .pre-launch { font-family: var(--font-display); font-style: italic; font-size: var(--fs-lead); line-height: 1.5; margin: 0 0 1.4em; text-align: center; }
+.waitlist label.field-label { display: block; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 10px; }
+.waitlist .row { display: flex; flex-direction: column; gap: 12px; }
+.waitlist input[type="email"] { width: 100%; min-height: 58px; padding: 16px 18px; font: inherit; font-size: 1rem; color: var(--ink); background: #FBFAF6; border: 1px solid #B9B2A7; border-radius: 0; }
+.waitlist input[type="email"]:focus { outline: 2px solid var(--forest); outline-offset: 1px; border-color: var(--forest); }
+.waitlist .cta { width: 100%; min-height: 58px; }
+.waitlist .consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: .92rem; line-height: 1.5; cursor: pointer; }
+.waitlist .consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--forest); }
+.waitlist .note { margin-top: 14px; font-size: .86rem; text-align: center; }
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (min-width: 600px) {
+  .waitlist .row { flex-direction: row; }
+  .waitlist .cta { width: auto; white-space: nowrap; }
+}
+/* on the forest hero band */
+.hero .waitlist, .hero .waitlist .pre-launch, .hero .waitlist .note, .hero .waitlist label { color: var(--linen); }
+.hero .waitlist .consent { color: #E4E9DC; }
+.hero .waitlist input[type="email"] { border-color: #F4F1EA; }
+.hero .waitlist input[type="email"]:focus { outline-color: #F4F1EA; }
+.hero .waitlist .consent input { accent-color: var(--brass); }
+
+/* 6. BOOK PAGE ADDITIONS ----------------------------------- */
+.hero .ring-hero { width: 56px; height: 56px; margin: 0 auto 36px; color: #E4E9DC; }
+.hero .price-line { color: var(--linen); opacity: .9; margin: 0 0 2.2em; }
+.design-path { margin-top: 18px; }
+.design-path .steps { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--forest); margin: 0 0 10px; }
+.path-line { position: relative; height: 1px; background: rgba(156,182,158,.35); overflow: hidden; margin-bottom: 1.2em; }
+.path-line span { position: absolute; inset: 0; background: var(--sage); transform: scaleX(1); transform-origin: left; }
+.given { text-align: center; font-family: var(--font-display); font-style: italic; font-size: var(--fs-lead); max-width: 34ch; margin: 2.2em auto 0; color: var(--ink-soft); }
+.price-terms { margin-top: 1.6em; font-size: .9rem; }
+.price-terms a { color: var(--ink); }
+.price-section .waitlist { margin-top: 48px; }
+
+/* 7. UTILITY PAGES ------------------------------------------- */
+.simple { padding: clamp(96px, 12vw, 160px) 28px; text-align: center; min-height: 52vh; }
+.simple h1 { font-size: var(--fs-h2); }
+.simple p { max-width: 46ch; margin-left: auto; margin-right: auto; }
+.simple .links { margin-top: 2.4em; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+.legal-body { padding: clamp(64px, 8vw, 112px) 28px; }
+.legal-body .container { max-width: 720px; }
+
+/* 8. MOTION -------------------------------------------------
+   Opacity and transform only, except the specified letter-spacing on "long",
+   which sits in a box of fixed width so nothing around it moves.
+   Everything is visible without JavaScript; hiding happens only under .js. */
+
+/* (1) the ring draws itself once */
+.js .ring-hero .r-main { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ring-draw 2200ms cubic-bezier(0.45, 0.05, 0.35, 1) 200ms forwards; }
+.js .ring-hero .r-accent { opacity: 0; animation: ring-accent 900ms var(--ease) 2200ms forwards; }
+@keyframes ring-draw { to { stroke-dashoffset: 0; } }
+@keyframes ring-accent { to { opacity: .55; } }
+
+/* (2) hero lines arrive in sequence, 150 ms apart */
+.js .hero-seq > * { opacity: 0; transform: translateY(12px); animation: seq-in 900ms var(--ease) forwards; }
+.js .hero-seq > *:nth-child(1) { animation-delay: 300ms; }
+.js .hero-seq > *:nth-child(2) { animation-delay: 450ms; }
+.js .hero-seq > *:nth-child(3) { animation-delay: 600ms; }
+.js .hero-seq > *:nth-child(4) { animation-delay: 750ms; }
+.js .hero-seq > *:nth-child(5) { animation-delay: 900ms; }
+.js .hero-seq > *:nth-child(6) { animation-delay: 1050ms; }
+@keyframes seq-in { to { opacity: 1; transform: none; } }
+
+/* (3) "falling long": the word widens once it is in view */
+.long { display: inline-block; letter-spacing: 0; transition: letter-spacing 1600ms var(--ease); }
+.long.is-wide { letter-spacing: .08em; }
+
+/* (6) the 90-Day Design Path hairline fills with scroll (JS sets --p) */
+.js .path-line span { transform: scaleX(var(--p, 0)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .ring-hero .r-main { animation: none; stroke-dashoffset: 0; }
+  .js .ring-hero .r-accent { animation: none; opacity: .55; }
+  .js .hero-seq > * { animation: none; opacity: 1; transform: none; }
+  .long { transition: none; }
+  .js .path-line span { transform: scaleX(1); }
+  .path-title::after, .path-link .arrow { transition: none; }
+}
+
+/* LEGAL PAGES (wording unchanged until step 3) */
+.legal-body h1 { text-align: center; font-size: clamp(2rem, 1.6rem + 2vw, 2.8rem); margin-bottom: .2em; }
+.legal-body .effective { text-align: center; color: var(--ink-soft); font-size: .9rem; margin-bottom: 3em; }
+.legal-body h2 { font-family: var(--font-body); font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--forest); margin: 2.6em 0 1em; }
+.legal-body ul { margin: 0 0 1.2em 1.2em; }
+.legal-body li { margin-bottom: .4em; }
+.legal-body strong { font-weight: 500; }
+.legal-body a { color: var(--forest); }
