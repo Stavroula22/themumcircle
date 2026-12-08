@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Matrescence OS — The Mum Circle</title>
+  <meta name="description" content="A private operating system for women who lead, navigating pregnancy and early motherhood without losing themselves. €97." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Matrescence OS" />
+  <meta property="og:description" content="A private operating system for women who lead, navigating pregnancy and early motherhood without losing themselves. €97." />
+  <meta property="og:url" content="https://themumcircle.com/matrescence-os" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://themumcircle.com/matrescence-os" />
+
+  <!-- TMC canonical typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       BRAND TOKENS — TMC canonical (from colors_and_type.css)
+       ========================================================= */
+    :root {
+      /* Canonical TMC palette */
+      --warm-white:   #f9f7f3;
+      --linen:        #f4f1ea;
+      --cream:        #edeae0;
+      --sand:         #e2ded3;
+      --fog:          #d0ccbf;
+
+      --sage-dark:    #4d5a3e;     /* dark band — hero, author note, footer */
+      --sage:         #7d8a65;
+      --sage-medium:  #8f9c76;
+      --sage-light:   #b4c09e;
+      --sage-mist:    #dce5d4;
+
+      --warm-stone:   #b9b2a7;
+      --pebble:       #c4c0b4;
+      --stone:        #9a9888;
+
+      --ink:          #2a2318;
+      --ink-light:    #4a4235;
+
+      /* Brass — introduced only as CTA fill, per brief */
+      --brass:        #b89968;
+      --brass-hover:  #a4865a;
+      --brass-active: #927452;
+
+      /* Type */
+      --font-display: 'Cormorant Garant', Georgia, serif;
+      --font-body:    'Jost', system-ui, sans-serif;
+
+      /* Fluid scale */
+      --fs-micro:   0.7rem;            /* 11px tracked labels */
+      --fs-caption: 0.8125rem;         /* 13px */
+      --fs-body:    clamp(1.0625rem, 0.95rem + 0.5vw, 1.1875rem); /* 17–19px */
+      --fs-lead:    clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
+      --fs-h3:      clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
+      --fs-h2:      clamp(2rem, 1.5rem + 2vw, 2.85rem);
+      --fs-h1:      clamp(2.5rem, 1.6rem + 4.5vw, 4.75rem);
+      --fs-price:   clamp(4.5rem, 3rem + 7vw, 8rem);
+
+      /* Spacing */
+      --reading-col:       640px;
+      --reading-col-wide:  760px;
+      --section-y:         clamp(80px, 9vw, 152px);
+      --divider-y:         clamp(56px, 8vw, 96px);
+    }
+
+    /* =========================================================
+       RESET / BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      font-size: 16px;
+    }
+    body {
+      background: var(--linen);
+      color: var(--sage-dark);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    p { margin: 0 0 1.15em; }
+    p:last-child { margin-bottom: 0; }
+    a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+      transition: opacity 200ms ease;
+    }
+    a:hover { opacity: 0.65; }
+    a:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+
+    ::selection { background: var(--sage-light); color: var(--sage-dark); }
+
+    /* =========================================================
+       LAYOUT
+       ========================================================= */
+    .section { padding: var(--section-y) 28px; }
+    .container { max-width: var(--reading-col); margin: 0 auto; }
+    .container--wide { max-width: var(--reading-col-wide); }
+    .center { text-align: center; }
+    @media (max-width: 600px) {
+      .section { padding-left: 24px; padding-right: 24px; }
+    }
+
+    /* Tighten rhythm where a divider sits between sections.
+       Any .section immediately followed by a .divider gets a smaller
+       bottom padding; any .section immediately after a .divider gets
+       a smaller top padding. The divider itself supplies the breath. */
+    .section:has(+ .divider) { padding-bottom: clamp(40px, 5vw, 80px); }
+    .divider + .section      { padding-top:    clamp(40px, 5vw, 80px); }
+    /* Same for the .diptych and .voice-note variants */
+    .diptych:has(+ .divider) { padding-bottom: clamp(40px, 5vw, 80px); }
+    .divider + .diptych      { padding-top:    clamp(40px, 5vw, 80px); }
+    .voice-note + .divider   { margin-top: clamp(16px, 3vw, 32px); }
+
+    /* =========================================================
+       SITE HEADER — TMC wordmark band
+       ========================================================= */
+    .site-header {
+      background: var(--linen);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid rgba(180, 192, 158, 0.12);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      border: none;
+      color: var(--sage);
+      transition: opacity 200ms ease;
+    }
+    .logo:hover { opacity: 0.7; }
+    .logo:focus-visible {
+      outline: 2px solid var(--sage-light);
+      outline-offset: 6px;
+      border-radius: 2px;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      color: var(--sage-dark);
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--sage);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    @media (max-width: 600px) {
+      .site-header { padding: 24px 20px; }
+      .logo-mark { width: 24px; height: 24px; }
+      .logo-text { font-size: 1.05rem; }
+    }
+
+    /* =========================================================
+       TYPE CLASSES
+       ========================================================= */
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: var(--fs-micro);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin: 0 0 32px;
+    }
+
+    h1, .h1 {
+      font-family: var(--font-display);
+      font-size: var(--fs-h1);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.005em;
+      color: var(--sage-dark);
+      margin: 0 0 0.5em;
+    }
+    h2, .h2 {
+      font-family: var(--font-display);
+      font-size: var(--fs-h2);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--sage-dark);
+      margin: 0 0 1em;
+    }
+    h3, .h3 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--fs-h3);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--sage-dark);
+      margin: 0 0 0.6em;
+    }
+    .lede {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--fs-lead);
+      line-height: 1.55;
+      color: var(--sage);
+    }
+    .small-caps {
+      font-family: var(--font-body);
+      font-size: var(--fs-micro);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* =========================================================
+       DIVIDER  — · —
+       ========================================================= */
+    .divider {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: var(--divider-y) auto;
+      color: var(--sage-light);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      user-select: none;
+    }
+    .divider .dot { font-size: 0.5rem; opacity: 0.9; }
+
+    /* =========================================================
+       CTA — brass on cream and on dark
+       The ONLY brass fill on the page. The decision point.
+       ========================================================= */
+    .cta-wrap {
+      margin-top: 56px;
+      display: flex;
+      justify-content: center;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brass);
+      color: var(--linen);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 22px 44px;
+      min-height: 62px;
+      border: none;
+      border-radius: 0;
+      text-decoration: none;
+      cursor: pointer;
+      line-height: 1;
+      transition: background-color 220ms ease;
+    }
+    .cta:hover  { background: var(--brass-hover); opacity: 1; }
+    .cta:active { background: var(--brass-active); }
+    .cta:focus-visible {
+      outline: 2px solid var(--sage-light);
+      outline-offset: 4px;
+    }
+    @media (max-width: 600px) {
+      .cta-wrap { margin-top: 44px; }
+      .cta {
+        width: 100%;
+        padding: 22px 24px;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* =========================================================
+       HERO — sage-dark band
+       ========================================================= */
+    .hero {
+      background: var(--sage-dark);
+      color: var(--linen);
+      padding: clamp(112px, 14vw, 184px) 28px clamp(64px, 8vw, 96px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.04), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(0,0,0,0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container { text-align: center; position: relative; z-index: 1; }
+    .hero .eyebrow { color: var(--sage-light); }
+    .hero h1 {
+      color: var(--linen);
+      max-width: 18ch;
+      margin: 0 auto 0.5em;
+      text-wrap: balance;
+    }
+    .hero .subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.2rem, 1rem + 0.7vw, 1.45rem);
+      color: var(--linen);
+      max-width: 38ch;
+      margin: 0 auto 1.8em;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    .hero .audience {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: var(--fs-body);
+      color: var(--linen);
+      max-width: 620px;
+      margin: 0 auto 2.6em;
+      line-height: 1.7;
+      opacity: 0.85;
+    }
+    .hero .features {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin: 0 0 4px;
+    }
+    .hero .cta-wrap { margin-top: 56px; }
+
+    /* =========================================================
+       BOOK COVER MOCK — sits between hero and voice note
+       Rendered in CSS to match the TMC visual register.
+       Replace with real cover image when print render is ready.
+       ========================================================= */
+    .cover-stage {
+      background: var(--linen);
+      padding: clamp(32px, 4vw, 56px) 24px clamp(40px, 5vw, 64px);
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .book {
+      position: relative;
+      z-index: 1;
+      width: clamp(280px, 42vw, 400px);
+      aspect-ratio: 2 / 3;
+      transform: perspective(1400px) rotateY(-8deg) rotateX(2deg);
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 30px 50px rgba(45, 55, 35, 0.18))
+              drop-shadow(0 10px 18px rgba(45, 55, 35, 0.12));
+    }
+    .book__face {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(0,0,0,0.04)),
+        var(--linen);
+      padding: 14% 12% 18%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(77, 90, 62, 0.08);
+    }
+    .book__spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 100%;
+      background: linear-gradient(90deg,
+        rgba(0,0,0,0.10) 0%,
+        rgba(0,0,0,0.04) 50%,
+        rgba(0,0,0,0.18) 100%);
+      transform: translateX(-11px) rotateY(-65deg);
+      transform-origin: right center;
+    }
+    .book__pages {
+      position: absolute;
+      top: 1.5%;
+      right: -2px;
+      bottom: 1.5%;
+      width: 4px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--warm-white) 0 1px,
+        var(--sand) 1px 2px
+      );
+      opacity: 0.7;
+    }
+    .book__top-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.55rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .book__mark {
+      width: 32px;
+      height: 32px;
+      margin: 24px auto 18px;
+    }
+    .book__title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      line-height: 1.05;
+      color: var(--sage-dark);
+      text-wrap: balance;
+    }
+    .book__title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+    .book__sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--sage);
+      margin-top: 0.8em;
+      line-height: 1.4;
+    }
+    .book__author {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    @media (max-width: 600px) {
+      .book { transform: perspective(1200px) rotateY(-6deg) rotateX(1deg); }
+    }
+
+    /* =========================================================
+       VOICE NOTE — short italic paragraph
+       ========================================================= */
+    .voice-note { padding: clamp(56px, 8vw, 96px) 28px clamp(8px, 2vw, 24px); }
+    .voice-note p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--fs-lead);
+      line-height: 1.6;
+      text-align: center;
+      max-width: 32ch;
+      margin: 0 auto;
+      color: var(--sage);
+      text-wrap: balance;
+    }
+
+    /* The two voice-notes stack — trim padding between them */
+    .voice-note + .voice-note--anchor { padding-top: clamp(8px, 1.5vw, 16px); }
+
+    /* =========================================================
+       PROBLEM
+       ========================================================= */
+    .problem h2 { text-align: center; margin-bottom: 1.4em; }
+    .problem .pull {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.7rem);
+      line-height: 1.4;
+      text-align: center;
+      margin: 1.6em auto;
+      max-width: 22ch;
+      color: var(--sage-dark);
+      text-wrap: balance;
+    }
+
+    /* =========================================================
+       DIFFERENT — sage rule on desktop
+       ========================================================= */
+    .different h2 { text-align: center; margin-bottom: 1.4em; }
+    .different .container { position: relative; }
+    @media (min-width: 920px) {
+      .different .container::before {
+        content: "";
+        position: absolute;
+        left: -40px;
+        top: 6px;
+        bottom: 6px;
+        width: 1px;
+        background: var(--sage-light);
+      }
+    }
+
+    /* =========================================================
+       DIPTYCH — where you are / after
+       ========================================================= */
+    .diptych { padding: var(--section-y) 28px; }
+    .diptych-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    @media (min-width: 820px) {
+      .diptych-grid {
+        grid-template-columns: 1fr 1px 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+    }
+    .diptych-col h3 {
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--sage-light);
+    }
+    .diptych-col p {
+      margin: 0 0 1.1em;
+      line-height: 1.65;
+      color: var(--sage-dark);
+    }
+    .diptych-col p:last-child { margin-bottom: 0; }
+    .diptych-divider {
+      display: none;
+      background: var(--sage-light);
+      opacity: 0.6;
+      align-self: stretch;
+    }
+    @media (min-width: 820px) { .diptych-divider { display: block; } }
+
+    /* =========================================================
+       WHAT IS INSIDE
+       ========================================================= */
+    .inside h2 { text-align: center; margin-bottom: 0.7em; }
+    .inside .lead-line {
+      text-align: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--sage);
+      margin: 0 auto 3.5em;
+      max-width: 36ch;
+      font-size: var(--fs-lead);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    .inside-block { margin: 0 0 64px; }
+    .inside-block:last-child { margin-bottom: 0; }
+    .pillars { margin: 32px 0 0; }
+    .pillar {
+      padding: 32px 0;
+      border-top: 1px solid var(--sage-light);
+    }
+    .pillar:last-child { border-bottom: 1px solid var(--sage-light); }
+    .pillar h4 {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 14px;
+    }
+    .pillar p {
+      margin: 0;
+      line-height: 1.65;
+      color: var(--sage-dark);
+    }
+
+    /* Script example block inside Inside the Guide (v3.1) */
+    .inside-block .script-intro {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--sage);
+      margin: 1.6em 0 0.8em;
+    }
+    .inside-block .script-quote {
+      margin: 0 0 1.4em;
+      padding: 4px 0 4px 24px;
+      border-left: 1px solid var(--sage-light);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-style: italic;
+      font-size: var(--fs-lead);
+      line-height: 1.55;
+      color: var(--sage-dark);
+      max-width: 56ch;
+      text-wrap: balance;
+    }
+
+    /* =========================================================
+       WHO THIS IS FOR — tinted band
+       ========================================================= */
+    .who {
+      background: var(--cream);
+      padding: var(--section-y) 28px;
+      border-top: 1px solid var(--sand);
+      border-bottom: 1px solid var(--sand);
+    }
+    .who h2 { text-align: center; margin-bottom: 1.4em; }
+    .who-intro {
+      text-align: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--sage);
+      margin-bottom: 2.4em;
+    }
+    .who-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .who-list li {
+      padding: 18px 0 18px 32px;
+      position: relative;
+      line-height: 1.65;
+      color: var(--sage-dark);
+      border-bottom: 1px solid var(--sand);
+    }
+    .who-list li:first-child { border-top: 1px solid var(--sand); }
+    .who-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      color: var(--sage-light);
+    }
+    .who-not {
+      margin-top: 3em;
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--sage);
+      line-height: 1.65;
+      max-width: 60ch;
+    }
+
+    /* =========================================================
+       AUTHOR NOTE — sage-dark band
+       ========================================================= */
+    .author {
+      background: var(--sage-dark);
+      color: var(--linen);
+      padding: var(--section-y) 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .author .container { max-width: 600px; position: relative; z-index: 1; }
+    .author .eyebrow { color: var(--sage-light); text-align: center; display: block; }
+    .author h2 {
+      color: var(--linen);
+      text-align: center;
+      font-style: italic;
+      font-weight: 300;
+      max-width: 18ch;
+      margin-left: auto;
+      margin-right: auto;
+      text-wrap: balance;
+    }
+    .author-mark {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 36px;
+    }
+    .author-mark svg {
+      width: 56px;
+      height: 56px;
+      opacity: 0.85;
+    }
+    .author p {
+      color: var(--sage-mist);
+      line-height: 1.75;
+    }
+    .author .signature {
+      margin-top: 2em;
+      font-family: var(--font-display);
+      font-style: italic;
+      text-align: center;
+      font-size: 1.35rem;
+      color: var(--sage-light);
+    }
+
+    /* =========================================================
+       EXPECT
+       ========================================================= */
+    .expect h2 { text-align: center; margin-bottom: 1.6em; }
+    .expect-item { padding: 28px 0; }
+    .expect-item + .expect-item { border-top: 1px solid var(--sage-light); }
+    .expect-item .small-caps {
+      display: block;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+    .expect-item p { color: var(--sage-dark); line-height: 1.65; }
+
+    /* =========================================================
+       FAQ — all answers visible
+       ========================================================= */
+    .faq h2 { text-align: center; margin-bottom: 1.6em; }
+    .faq-item {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--sage-light);
+    }
+    .faq-item:first-of-type { border-top: 1px solid var(--sage-light); }
+    .faq-item .q {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--sage-dark);
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+    .faq-item .a {
+      margin: 0;
+      line-height: 1.65;
+      color: var(--sage);
+    }
+
+    /* =========================================================
+       PRICE
+       ========================================================= */
+    .price-section {
+      padding: var(--section-y) 28px clamp(72px, 9vw, 120px);
+      text-align: center;
+    }
+    .price-eyebrow {
+      font-family: var(--font-body);
+      font-size: var(--fs-micro);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 40px;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: var(--fs-price);
+      font-weight: 300;
+      color: var(--sage-dark);
+      line-height: 1;
+      margin: 0 0 32px;
+      letter-spacing: -0.02em;
+    }
+    .price-amount .currency {
+      color: var(--brass);
+      font-size: 0.55em;
+      vertical-align: 0.3em;
+      margin-right: 0.04em;
+      font-weight: 400;
+      font-style: italic;
+    }
+    .price-note {
+      font-family: var(--font-display);
+      font-style: italic;
+      max-width: 36ch;
+      margin: 0 auto;
+      color: var(--sage);
+      font-size: var(--fs-lead);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    .price-section .cta-wrap { margin-top: 48px; }
+
+    /* =========================================================
+       THE LINE — emotional landing moment, centered
+       Same register as .close but appears mid-page.
+       ========================================================= */
+    .line {
+      padding: clamp(72px, 9vw, 120px) 28px;
+      text-align: center;
+    }
+    .line p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.2rem, 1rem + 0.7vw, 1.45rem);
+      line-height: 1.55;
+      max-width: 30ch;
+      margin: 0 auto 1.2em;
+      color: var(--sage-dark);
+      text-wrap: balance;
+    }
+    .line p.line-headline {
+      font-style: italic;
+      font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+      line-height: 1.25;
+      color: var(--sage-dark);
+      margin-bottom: 1.6em;
+    }
+    .line p:last-child { margin-bottom: 0; }
+
+    /* =========================================================
+       CLOSE
+       ========================================================= */
+    .close {
+      padding: clamp(64px, 8vw, 112px) 28px clamp(96px, 10vw, 144px);
+      text-align: center;
+    }
+    .close p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.2rem, 1rem + 0.7vw, 1.45rem);
+      line-height: 1.55;
+      max-width: 28ch;
+      margin: 0 auto 1.2em;
+      color: var(--sage-dark);
+      text-wrap: balance;
+    }
+    .close .signature {
+      margin-top: 2.2em;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--sage);
+    }
+
+    /* =========================================================
+       FOOTER — sage-dark band
+       ========================================================= */
+    footer {
+      background: var(--sage-dark);
+      color: var(--linen);
+      padding: 80px 28px 56px;
+      text-align: center;
+    }
+    footer .ref {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      max-width: 50ch;
+      margin: 0 auto 16px;
+      line-height: 1.55;
+      color: var(--linen);
+      opacity: 0.92;
+      text-wrap: balance;
+    }
+    footer .ref a {
+      color: var(--sage-light);
+      border-bottom: 1px solid var(--sage-light);
+    }
+    footer .footer-url {
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      opacity: 0.7;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    footer .small-print {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-top: 56px;
+    }
+    footer .small-print a {
+      color: var(--linen);
+      border-bottom: 1px solid rgba(245, 239, 230, 0.35);
+      opacity: 0.92;
+    }
+    footer .small-print .sep {
+      margin: 0 14px;
+      opacity: 0.5;
+    }
+
+    /* =========================================================
+       The brief specifies "static is better here." No load-in
+       animations on hero or book cover — the page should arrive
+       fully composed.
+       ========================================================= */
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SITE HEADER
+       ========================================================= -->
+  <header class="site-header">
+    <a href="https://themumcircle.com" class="logo" aria-label="The Mum Circle — return to home">
+      <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 32 10 C 44.5 10, 54 19.5, 54 32 C 54 44, 44.5 54, 32 54 C 19.5 54, 10 44.5, 10 32 C 10 20, 19 11, 30 10"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 13 24 C 15 19, 19 14, 25 11"
+              stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.55"/>
+      </svg>
+      <span class="logo-text">The Mum Circle</span>
+    </a>
+  </header>
+
+  <!-- =========================================================
+       HERO
+       ========================================================= -->
+  <section class="hero">
+    <div class="container">
+      <h1>You are not falling short.<br/>You are falling long.</h1>
+      <p class="subtitle">A structured advisory guide for pregnancy and the first year of motherhood. Written for women who have built something serious.</p>
+      <p class="audience">€97 — delivered to your inbox tonight.</p>
+      <p class="features">By Stavroula Sarri · The Mum Circle</p>
+      <div class="cta-wrap">
+        <a href="#buy" class="cta">Read it tonight — €97</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BOOK COVER
+       ========================================================= -->
+  <div class="cover-stage">
+    <!-- BOOK COVER PLACEHOLDER — replace inner contents of .book
+         with <img src="cover.png" alt="The Matrescence OS book cover" />
+         when the rendered cover is ready. Keep the outer .book wrapper
+         + class so the shadow and perspective styles continue to apply,
+         or strip them if the image already includes them. -->
+    <div class="book" role="img" aria-label="The Matrescence OS — book cover">
+      <div class="book__spine"></div>
+      <div class="book__face">
+        <div class="book__top-label">The Mum Circle</div>
+        <div>
+          <svg class="book__mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 8 C46 8, 56 18, 56 32 C56 46, 46 56, 32 56 C19 56, 9.5 47, 8.5 34 C8 28, 10 20, 15 15"
+                  stroke="#4d5a3e" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path d="M15 15 C17 12, 22 9, 28 8"
+                  stroke="#4d5a3e" stroke-width="0.7" stroke-linecap="round" opacity="0.55" fill="none"/>
+          </svg>
+          <div class="book__title">The Matrescence <em>OS</em></div>
+          <div class="book__sub">A structured advisory guide<br/>for the first year of motherhood</div>
+        </div>
+        <div class="book__author">Stavroula&nbsp;Sarri</div>
+      </div>
+      <div class="book__pages"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VOICE NOTE
+       ========================================================= -->
+  <section class="voice-note">
+    <p>There is no jargon, no flowcharts, no influencer aesthetic. The book reads like a private letter from a woman who has lived this — because it is.</p>
+  </section>
+
+  <!-- =========================================================
+       ANCHOR LINE — begin at any stage (v3.1)
+       ========================================================= -->
+  <section class="voice-note voice-note--anchor">
+    <p>Begin at any stage. Whether you are eight weeks pregnant or six months postpartum, the book is designed to be useful from the day you open it.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       OPENING
+       ========================================================= -->
+  <section class="section problem">
+    <div class="container">
+      <p>From the outside, you are doing beautifully.<br/>From the inside, you close the laptop at midnight and look in the mirror at a woman you cannot quite locate.</p>
+
+      <p>You have built something real — a company you founded, a role you fought for, a creative practice you spent years making. You are not naive about your own psychology. You have done therapy. You have read the books. You are the woman who handles things.</p>
+
+      <p>You are performing presence at work, recovery at home, and gratitude everywhere — three roles, simultaneously, none of them fully.</p>
+
+      <p>Most of the advice was not designed for women like you. It assumes you want to slow down. To opt out. To find peace in the smallness of the domestic.</p>
+
+      <p>You do not want those things.</p>
+
+      <p>You want to remain fully recognisable to yourself. Capable. Intellectually alive. While also becoming a mother.</p>
+
+      <p>You believe this should be possible.<br/>You are not sure you have yet seen it modelled.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       THE BOUNCE-BACK NARRATIVE
+       ========================================================= -->
+  <section class="section problem">
+    <div class="container">
+      <h2>The bounce-back narrative</h2>
+
+      <p>The story you have been told — repeatedly, often by people who love you — is that you will be back to yourself in six weeks. Or six months. Or by the time the baby sleeps through the night.</p>
+
+      <p class="pull">The bounce-back narrative is a pressure sentence dressed as advice.</p>
+
+      <p>It treats the return to a previous self as both the goal and the measure of success. It asks you to perform a kind of disappearance — to recover quickly enough that no one has to be inconvenienced by your transition.</p>
+
+      <p>You were not trying to go back.<br/>You were trying to go forward.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       A DIFFERENT FRAME
+       ========================================================= -->
+  <section class="section different">
+    <div class="container">
+      <h2>A different frame</h2>
+
+      <p>Matrescence — the developmental transition into motherhood — is not a problem to recover from. It is a transition to design for.</p>
+
+      <p>This distinction is the foundation of everything that follows.</p>
+
+      <p>Most of the existing motherhood industry treats this season as a wellness problem. A rest problem. An attitude problem. The Matrescence OS treats it as a design problem — and gives you the structure to act on it.</p>
+
+      <p>It is not encouragement. It is infrastructure.<br/>It does not tell you to rest. It tells you what to design.<br/>It does not assume you want to slow down. It assumes you want to keep going — in a form that is fully your own.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       THE LINE — emotional landing
+       ========================================================= -->
+  <section class="line">
+    <p class="line-headline">You are not falling short.<br/>You are falling long.</p>
+    <p>The version of you arriving on the other side of this season is not lesser. She is more — transformed but not erased.</p>
+    <p>The guide exists to help you meet her.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       DIPTYCH — WHERE YOU ARE / AFTER
+       ========================================================= -->
+  <section class="diptych">
+    <div class="diptych-grid">
+      <div class="diptych-col">
+        <h3>Where you are now</h3>
+        <p>Overwhelmed by inputs from every direction.</p>
+        <p>Grieving in silence the woman you were before.</p>
+        <p>Lost inside yourself, unable to find your own ground.</p>
+        <p>Performing presence at work, recovery at home, gratitude everywhere.</p>
+        <p>Wondering, quietly, if you are the only one feeling this way.</p>
+      </div>
+
+      <div class="diptych-divider" aria-hidden="true"></div>
+
+      <div class="diptych-col">
+        <h3>Where you will be after this book</h3>
+        <p>Moving from chaos to rhythm.</p>
+        <p>From unnamed pressure to clear language for what you are carrying.</p>
+        <p>From reacting to structuring.</p>
+        <p>From grieving in silence to clearly naming what you need.</p>
+        <p>From lost in yourself to meeting the woman you are becoming.</p>
+        <p>From feeling alone to feeling validated, seen, and held.</p>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="#buy" class="cta">Read it tonight — €97</a>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       INSIDE THE GUIDE
+       ========================================================= -->
+  <section class="section inside">
+    <div class="container">
+      <h2>Inside the guide</h2>
+
+      <div class="inside-block">
+        <h3>The 7-Day Stabiliser</h3>
+        <p>One designed move per day, under ten minutes — for the weeks when everything feels like too much. Not a wellness routine. A minimum-viable architecture for the days you cannot afford to think.</p>
+      </div>
+
+      <div class="inside-block">
+        <h3>The Four Pillars</h3>
+        <p><em>Support. Systems. Integration. Identity.</em></p>
+        <p>The four arenas of matrescence, mapped — so you know which one is failing on any given Tuesday, and what to do about it.</p>
+      </div>
+
+      <div class="inside-block">
+        <h3>The 90-Day Design Path</h3>
+        <p><em>Stabilise → Redesign → Sustain.</em></p>
+        <p>A sequenced path from survival to design to sustainable form. Not a recovery timeline. A redesign timeline.</p>
+      </div>
+
+      <div class="inside-block">
+        <h3>The Scripts Library</h3>
+        <p>Sixty verbatim sentences — for your partner, your team, your clients, your family, and yourself at 2am.</p>
+        <p class="script-intro">One of them, by way of example:</p>
+        <!-- SCRIPT EXAMPLE — awaiting selection from Stavroula.
+             Replace the [script placeholder] text with the chosen
+             verbatim sentence from the book's Scripts Library. -->
+        <blockquote class="script-quote">“[script placeholder — awaiting final sentence from Stavroula]”</blockquote>
+        <p>The thing women in this season are most starved of is language. This is the language.</p>
+      </div>
+
+      <div class="inside-block">
+        <h3>The Appendix</h3>
+        <p>Three filled-in examples — late pregnancy, four weeks postpartum, six months postpartum. Plus a blank template to build your own.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHO THIS IS FOR
+       ========================================================= -->
+  <section class="who">
+    <div class="container">
+      <h2>Who this is for</h2>
+      <p class="who-intro">This book is for you if:</p>
+
+      <ul class="who-list">
+        <li>You are a founder, executive, operator, creator, or senior professional navigating pregnancy or the first year of motherhood</li>
+        <li>You suspect the bounce-back narrative is a lie and want a real system instead</li>
+        <li>You want something more intelligent than generic motherhood advice</li>
+        <li>You want a structure you can actually use — not just encouragement</li>
+        <li>You believe motherhood is not a hobby and not a side quest, but one of the most consequential transitions of your life</li>
+      </ul>
+
+      <p class="who-not">This book is not designed for women looking for quick reframes, motivational encouragement, or generic pregnancy and parenting content. If that is what you need right now, there is good work available elsewhere.</p>
+
+      <div class="cta-wrap">
+        <a href="#buy" class="cta">Read it tonight — €97</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AUTHOR NOTE — sage-dark band
+       ========================================================= -->
+  <section class="author">
+    <div class="container">
+      <div class="author-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 8 C46 8, 56 18, 56 32 C56 46, 46 56, 32 56 C19 56, 9.5 47, 8.5 34 C8 28, 10 20, 15 15"
+                stroke="#b89968" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M15 15 C17 12, 22 9, 28 8"
+                stroke="#b89968" stroke-width="0.6" stroke-linecap="round" opacity="0.6" fill="none"/>
+        </svg>
+      </div>
+      <p class="eyebrow">A note from the author</p>
+
+      <p>I am Stavroula Sarri. I am the mother of two daughters. I have lived inside the questions this book addresses for five years.</p>
+
+      <p>I built this because I needed it twice, and I could not find it.</p>
+
+      <p>It is the guide I wish someone had given me. It is the guide I am giving you now.</p>
+
+      <p class="signature">— Stavroula</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHAT TO EXPECT WHEN YOU BUY
+       ========================================================= -->
+  <section class="section expect">
+    <div class="container">
+      <h2>What you receive</h2>
+
+      <div class="expect-item">
+        <span class="small-caps">Immediate delivery</span>
+        <p>The Matrescence OS, delivered as a PDF immediately after purchase to your email. Lifetime access. Read it once. Return to it for years.</p>
+      </div>
+
+      <div class="expect-item">
+        <span class="small-caps">A direct line</span>
+        <p>If anything moves you, breaks for you, or surprises you, write to me at <a href="mailto:hello@themumcircle.com">hello@themumcircle.com</a>. I read every message myself.</p>
+      </div>
+
+      <div class="expect-item">
+        <span class="small-caps">14-day refund</span>
+        <p>If after reading this guide it does not resonate with your experience, write to me at <a href="mailto:hello@themumcircle.com">hello@themumcircle.com</a> within 14 days. I will refund you in full. No explanation required.</p>
+      </div>
+
+      <div class="expect-item">
+        <span class="small-caps">The deeper layer</span>
+        <p>The Mum Circle membership is the deeper layer of this work. The ebook is the door. For most women, the ebook is what is needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>—</span><span class="dot">·</span><span>—</span></div>
+
+  <!-- =========================================================
+       FAQ — reordered per v3.1
+       ========================================================= -->
+  <section class="section faq">
+    <div class="container">
+      <h2>Frequently asked</h2>
+
+      <div class="faq-item">
+        <p class="q">I am still pregnant. Should I read it now or wait until postpartum?</p>
+        <p class="a">Now. Part of the value of the book is preparation. The 7-Day Stabiliser and Pillar One (Support) are designed to be used in advance.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="q">Is this for first-time mothers or for second and third time mothers?</p>
+        <p class="a">Both. The book addresses pregnancy, early postpartum, and the first year — for any pregnancy. First-time mothers will find a framework for what is coming. Second and third time mothers will find language for what they have already lived.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="q">I do not have much time to read. Is this realistic for me?</p>
+        <p class="a">Yes. The book is structured so you can extract value in under thirty minutes. Read the 7-Day Stabiliser first (fifteen minutes). Pick one pillar to engage with this week. Return to the rest when you have time.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="q">How is this different from the books and courses I have already read?</p>
+        <p class="a">Most existing material treats this transition as a wellness problem, a rest problem, or an attitude problem — and offers reassurance, reframing, or recovery timelines. The Matrescence OS treats it as a design problem and gives you the structure to act on it. It is not a workbook to fill in over twelve weeks. It is not encouragement. It is a written advisory framework, the same kind of clear-eyed planning document a board would expect for any major transition — applied here to the most under-designed transition of your life.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="q">When will I receive the ebook?</p>
+        <p class="a">Immediately after your purchase. The PDF arrives in your inbox within minutes from <a href="mailto:hello@themumcircle.com">hello@themumcircle.com</a>. If you do not see it, please check your spam folder, then write to me directly.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="q">Is this affiliated with any medical or psychological practice?</p>
+        <p class="a">No. The Matrescence OS is a written advisory guide authored from lived experience and observation, not a clinical product. It does not replace medical or psychological care.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="q">What if I want more after reading?</p>
+        <p class="a">The Mum Circle is currently held privately for founding women. Founding women can be considered upon written introduction at themumcircle.com.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRICE / FINAL CTA
+       ========================================================= -->
+  <section class="price-section" id="buy">
+    <p class="price-eyebrow">The Matrescence OS</p>
+    <p class="price-amount"><span class="currency">€</span>97</p>
+    <p class="price-note">Delivered to your inbox tonight.</p>
+    <div class="cta-wrap">
+      <!-- Replace href with Lemon Squeezy checkout URL when configured -->
+      <a href="#" class="cta" data-lemon-squeezy="true">Read it tonight — €97</a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CLOSE
+       ========================================================= -->
+  <section class="close">
+    <p>You can choose to protect yourself through this season.</p>
+    <p>Or you can, like most women, survive it without design.</p>
+    <p>The choice, today, is yours.</p>
+    <p class="signature">— Stavroula</p>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer>
+    <p class="ref">By Stavroula Sarri<br/>Published by <a href="https://themumcircle.com">The Mum Circle</a><br/><span class="footer-url">themumcircle.com/matrescence-os</span></p>
+    <p class="small-print">
+      © 2026 Stavroula Sarri Advisory L.L.C-F.Z.
+      <span class="sep">·</span>
+      <a href="mailto:hello@themumcircle.com">hello@themumcircle.com</a>
+      <span class="sep">·</span>
+      <a href="/terms">Terms</a>
+      <span class="sep">·</span>
+      <a href="/privacy">Privacy</a>
+      <span class="sep">·</span>
+      <a href="/refunds">Refunds</a>
+    </p>
+  </footer>
+
+</body>
+</html>
