@@ -61,7 +61,8 @@ export function render() {
     PRICE_BODY: `${live ? "" : `<p class="price-note">One time. A 14-day, no-questions refund.</p>`}
     <p class="price-terms"><a href="/refunds/">Refund policy</a> · <a href="/terms/">Terms</a></p>
     ${live ? buy() : waitlistForm({ source: "/matrescence-os/ (price)", id: "price" })}
-    <p class="given">Many copies of this book are given — to a daughter, a colleague, a friend entering the season.</p>`,
+    <p class="given">Many copies of this book are given — to a daughter, a colleague, a friend entering the season.</p>
+    <p class="secondary-links">${site.live.gift ? `<a href="/gift/">Buying it for someone?</a>` : ""}${site.live.gift && site.live.organisations ? `<span class="sep" aria-hidden="true">·</span>` : ""}${site.live.organisations ? `<a href="/organisations/">Buying for a team or programme?</a>` : ""}</p>`,
   };
 
   let html = body;

@@ -14,8 +14,8 @@ export default {
     stabiliser: false,     // step 4
     circle: false,         // step 3
     session: false,        // step 3
-    organisations: false,  // step 2
-    gift: false,           // step 2
+    organisations: true,   // step 2
+    gift: true,            // step 2
     systemMap: false,      // step 4
   },
 

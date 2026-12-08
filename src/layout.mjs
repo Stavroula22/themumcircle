@@ -76,13 +76,14 @@ export function footer({ ref = "" } = {}) {
 }
 
 // book-waitlist Netlify form (pre-launch only). `source` fills the hidden source_page field.
-export function waitlistForm({ source, id, onDark = false, gift = false }) {
+export function waitlistForm({ source, id, gift = false, lead = null }) {
   const fid = `wl-${id}`;
   return `<form class="waitlist" name="book-waitlist" method="POST" action="/waitlist/thank-you/" data-netlify="true" netlify-honeypot="company_url">
         <input type="hidden" name="form-name" value="book-waitlist">
         <input type="hidden" name="source_page" value="${esc(source)}">
         <p class="hp-field" aria-hidden="true"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
-        <!-- DRAFT COPY --><p class="pre-launch">The Matrescence OS opens shortly. Leave your email and the link reaches you the day it does.</p>
+        ${gift ? "" : '<input type="hidden" name="is_gift" value="no">'}
+        <!-- DRAFT COPY --><p class="pre-launch">${lead || "The Matrescence OS opens shortly. Leave your email and the link reaches you the day it does."}</p>
         <label class="field-label" for="${fid}-email">Your email</label>
         <div class="row">
           <input id="${fid}-email" name="email" type="email" autocomplete="email" required>

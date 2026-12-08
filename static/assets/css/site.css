@@ -207,3 +207,41 @@ footer .footer-url { opacity: 1; color: #B4C09E; }
 .legal-body li { margin-bottom: .4em; }
 .legal-body strong { font-weight: 500; }
 .legal-body a { color: var(--forest); }
+
+/* STEP 2: ORGANISATIONS + GIFT ------------------------------ */
+.org-hero h1.org-title, .gift-hero h1 { font-weight: 300; max-width: 24ch; margin: 0 auto .6em; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.3rem); line-height: 1.15; text-wrap: balance; }
+.org-hero .subtitle, .gift-hero .subtitle { font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 1rem + .7vw, 1.45rem); color: var(--linen); max-width: 40ch; margin: 0 auto 1.4em; text-wrap: balance; }
+.gift-hero .audience { color: #E4E9DC; max-width: 52ch; margin: 0 auto; }
+.offer-list { list-style: none; padding: 0; margin: 0 0 2.4em; }
+.offer-list li { padding: 26px 0; border-top: 1px solid var(--sage-line); }
+.offer-list li:last-child { border-bottom: 1px solid var(--sage-line); }
+.offer-list .small-caps { display: block; margin-bottom: 10px; }
+.offer-list p { margin: 0; }
+.pull { font-family: var(--font-display); font-style: italic; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); line-height: 1.4; text-align: center; color: var(--forest); max-width: 30ch; margin: 1.6em auto; text-wrap: balance; }
+.org-note { text-align: center; color: var(--ink-soft); font-size: .95rem; }
+.when-list { list-style: none; padding: 0; margin: 0; }
+.when-list li { font-family: var(--font-display); font-style: italic; font-size: var(--fs-lead); line-height: 1.5; color: var(--forest); padding: 22px 0 22px 32px; position: relative; border-top: 1px solid var(--sage-line); }
+.when-list li:last-child { border-bottom: 1px solid var(--sage-line); }
+.when-list li::before { content: "—"; position: absolute; left: 0; color: var(--sage); font-style: normal; }
+.small-link { margin-top: 1.6em; text-align: center; font-size: .92rem; }
+.secondary-links { margin-top: 1.6em; font-size: .92rem; text-align: center; }
+.secondary-links .sep { margin: 0 12px; color: var(--sage); }
+
+.tmc-form { max-width: 640px; margin: 0 auto; }
+.tmc-form .field { margin: 0 0 22px; border: 0; padding: 0; min-width: 0; }
+.tmc-form label, .tmc-form legend { display: block; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; color: var(--ink); }
+.tmc-form .hint { text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--ink-soft); }
+.tmc-form input:not([type="checkbox"]):not([type="radio"]), .tmc-form textarea { width: 100%; min-height: 54px; padding: 14px 16px; font: inherit; font-size: 1rem; color: var(--ink); background: #FBFAF6; border: 1px solid #B9B2A7; border-radius: 0; }
+.tmc-form textarea { min-height: 110px; resize: vertical; }
+.tmc-form input:focus, .tmc-form textarea:focus { outline: 2px solid var(--forest); outline-offset: 1px; border-color: var(--forest); }
+.tmc-form .consent { display: flex; gap: 12px; align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 1rem; margin-bottom: 12px; cursor: pointer; }
+.tmc-form .consent input { width: 18px; height: 18px; margin-top: 4px; flex: none; accent-color: var(--forest); }
+.choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tmc-form .pill { display: inline-flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 1rem; margin: 0; padding: 10px 18px; border: 1px solid #B9B2A7; cursor: pointer; }
+.tmc-form .pill:has(input:checked) { border-color: var(--forest); background: #FBFAF6; }
+.tmc-form .pill input { accent-color: var(--forest); }
+.grid-2 { display: grid; gap: 0 20px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-2 .full { grid-column: 1 / -1; } }
+.cta-wrap.left { justify-content: flex-start; margin-top: 32px; }
+.enquiry { background: var(--cream-bg); border-top: 1px solid #E2DED3; }
+.gift-how .waitlist { margin-top: 8px; }

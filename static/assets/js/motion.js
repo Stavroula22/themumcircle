@@ -52,16 +52,18 @@
     update();
   }
 
-  /* Forms: send marketing_consent as an explicit "no" when the box is left unticked.
+  /* Forms: send marketing_consent and is_gift as an explicit "no" when the box is left unticked.
      Without JavaScript the field is simply empty, which also means no. */
   Array.prototype.forEach.call(document.querySelectorAll("form[data-netlify]"), function (form) {
     form.addEventListener("submit", function () {
-      var box = form.querySelector('input[type="checkbox"][name="marketing_consent"]');
-      if (box && !box.checked) {
-        var h = document.createElement("input");
-        h.type = "hidden"; h.name = "marketing_consent"; h.value = "no";
-        form.appendChild(h);
-      }
+      ["marketing_consent", "is_gift"].forEach(function (name) {
+        var box = form.querySelector('input[type="checkbox"][name="' + name + '"]');
+        if (box && !box.checked) {
+          var h = document.createElement("input");
+          h.type = "hidden"; h.name = name; h.value = "no";
+          form.appendChild(h);
+        }
+      });
     });
   });
 })();
