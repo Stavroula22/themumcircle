@@ -53,7 +53,9 @@ export function render() {
         label: "Start free",
         title: "The 7-Day Stabiliser",
         price: "Free",
-        body: `<p>One designed move per day, under ten minutes — for the weeks when everything feels like too much.</p>`,
+        // Verbatim from the Stabiliser itself (matches what she downloads).
+        body: `<p>When everything feels too much, this is where you start.</p>
+        <p>One move. Seven days. That is enough.</p>`,
         href: "/stabiliser/",
         action: "Get the Stabiliser",
         live: site.live.stabiliser,

@@ -11,7 +11,7 @@ export default {
   // Pages that exist yet. Links to a page are only printed once it is true,
   // so the site never links to a page that is not built.
   live: {
-    stabiliser: false,     // step 4
+    stabiliser: true,      // released 9 Dec 2026
     circle: false,         // step 3
     session: false,        // step 3
     organisations: true,   // step 2
@@ -20,6 +20,9 @@ export default {
   },
 
   // Book page slots that stay hidden until Stavroula supplies the text (verbatim).
+  // Unlisted download: not in navigation, sitemap or any page except /stabiliser/thank-you/. Served with noindex.
+  stabiliserPdf: "/files/s7-q4m8t2/The-7-Day-Stabiliser-The-Mum-Circle.pdf",
+
   bookExcerpt: null,       // opening passage for "From the opening pages:"
   bookScript: null,        // (superseded by the Scripts module below)
 

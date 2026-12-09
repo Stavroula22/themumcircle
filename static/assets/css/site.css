@@ -267,3 +267,12 @@ footer .footer-url { opacity: 1; color: #B4C09E; }
 @media (prefers-reduced-motion: reduce) { .js .scripts-panel, .js .scripts-panel.is-active { transition: none; } }
 /* Script quotes in the display face: a true italic (Jost has no italic loaded). */
 .inside-block .script-quote { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); line-height: 1.45; }
+
+/* STABILISER */
+.stab-hero h1 { font-weight: 300; margin: 0 auto .4em; }
+.stab-hero .subtitle { font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem); color: var(--linen); max-width: 34ch; margin: 0 auto; }
+.stab-form { background: var(--cream-bg); border-top: 1px solid #E2DED3; }
+.form-note { font-size: .92rem; color: var(--ink-soft); margin-top: 6px; }
+.quiet-invite { margin-top: 2.6em; font-size: .98rem; color: var(--ink-soft); }
+.quiet-invite a { color: var(--forest); }
+.grid-2 { align-items: end; }

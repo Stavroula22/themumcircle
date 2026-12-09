@@ -4,3 +4,7 @@
   X-Robots-Tag: noindex
 /organisations/thank-you/*
   X-Robots-Tag: noindex
+/stabiliser/thank-you/*
+  X-Robots-Tag: noindex
+/files/*
+  X-Robots-Tag: noindex, nofollow

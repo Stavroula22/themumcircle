@@ -10,6 +10,7 @@ import legal from "./src/pages/legal.mjs";
 import utility from "./src/pages/utility.mjs";
 import * as orgs from "./src/pages/organisations.mjs";
 import * as gift from "./src/pages/gift.mjs";
+import * as stab from "./src/pages/stabiliser.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, "dist");
@@ -21,7 +22,7 @@ if (commerce.LIVE) {
   }
 }
 
-const pages = [home, book, orgs, orgs.thankYou, gift, ...legal, ...utility];
+const pages = [home, book, stab, stab.thankYou, orgs, orgs.thankYou, gift, ...legal, ...utility];
 
 if (existsSync(dist)) rmSync(dist, { recursive: true });
 mkdirSync(dist, { recursive: true });
@@ -43,12 +44,12 @@ for (const p of pages) {
 }
 
 // Sitemap: public pages only (no thank-you pages, no 404, nothing unlisted).
-const listed = ["/", "/matrescence-os/", "/gift/", "/organisations/", "/privacy/", "/terms/", "/refunds/"];
+const listed = ["/", "/matrescence-os/", "/stabiliser/", "/gift/", "/organisations/", "/privacy/", "/terms/", "/refunds/"];
 writeFileSync(join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   listed.map((u) => `  <url><loc>${site.origin}${u}</loc></url>`).join("\n") + `\n</urlset>\n`);
 
 writeFileSync(join(dist, "robots.txt"),
-  `User-agent: *\nAllow: /\nDisallow: /waitlist/thank-you/\nDisallow: /organisations/thank-you/\nDisallow: /thank-you/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+  `User-agent: *\nAllow: /\nDisallow: /waitlist/thank-you/\nDisallow: /organisations/thank-you/\nDisallow: /stabiliser/thank-you/\nDisallow: /thank-you/\n\nSitemap: ${site.origin}/sitemap.xml\n`);
 
 console.log(`Built ${pages.length} pages · LIVE=${commerce.LIVE}`);
