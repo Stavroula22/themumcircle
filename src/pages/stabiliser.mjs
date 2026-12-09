@@ -62,7 +62,7 @@ export const thankYou = {
     <!-- DRAFT COPY --><h1>Here it is.</h1>
     <!-- DRAFT COPY --><p>The 7-Day Stabiliser, as a PDF. Save it somewhere you will find it again on a hard week.</p>
     <div class="cta-wrap"><a class="cta" href="${site.stabiliserPdf}" download>Download the Stabiliser (PDF)</a></div>
-    <!-- DRAFT COPY --><p class="quiet-invite">When you are ready for more than one move at a time, the Stabiliser is the first part of <a href="/matrescence-os/">The Matrescence OS</a>.</p>
+    <p class="quiet-invite"><!-- approved wording, 9 Dec 2026 -->When you are ready for more than one move at a time, the Stabiliser is from the first part of <a href="/matrescence-os/">The Matrescence OS</a>.</p>
   </main>
   ${footer()}`,
 };
