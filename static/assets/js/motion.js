@@ -52,6 +52,42 @@
     update();
   }
 
+  /* (7) Scripts module: ARIA tabs; advances every 7 s while idle and in view;
+     stops for good once the visitor interacts. No auto-advance under reduced motion. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scripts]"), function (mod) {
+    var tabs = mod.querySelectorAll('[role="tab"]');
+    var panels = mod.querySelectorAll('[role="tabpanel"]');
+    var current = 0, timer = null, stopped = reduce, visible = false;
+    function select(i, focus) {
+      current = (i + tabs.length) % tabs.length;
+      Array.prototype.forEach.call(tabs, function (t, j) {
+        var on = j === current;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[j].classList.toggle("is-active", on);
+      });
+      if (focus) tabs[current].focus();
+    }
+    function stop() { stopped = true; clearInterval(timer); timer = null; }
+    function run() {
+      clearInterval(timer); timer = null;
+      if (!stopped && visible) timer = setInterval(function () { select(current + 1, false); }, 7000);
+    }
+    Array.prototype.forEach.call(tabs, function (t, i) {
+      t.addEventListener("click", function () { stop(); select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowRight") n = current + 1; else if (k === "ArrowLeft") n = current - 1;
+        else if (k === "Home") n = 0; else if (k === "End") n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); stop(); select(n, true); }
+      });
+    });
+    ["pointerdown", "focusin"].forEach(function (ev) { mod.addEventListener(ev, stop); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }, { threshold: 0.6 }).observe(mod);
+    }
+  });
+
   /* Forms: send marketing_consent and is_gift as an explicit "no" when the box is left unticked.
      Without JavaScript the field is simply empty, which also means no. */
   Array.prototype.forEach.call(document.querySelectorAll("form[data-netlify]"), function (form) {

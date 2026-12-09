@@ -82,7 +82,7 @@ export function render() {
       </div>
       <div class="faq-item">
         <p class="q">Is it right for someone who is still pregnant?</p>
-        <!-- DRAFT COPY --><p class="a">Yes. It is written for late pregnancy through the first year.</p>
+        <!-- DRAFT COPY --><p class="a">Yes. It is written for pregnancy through the first year.</p>
       </div>
     </div>
   </section>

@@ -21,5 +21,15 @@ export default {
 
   // Book page slots that stay hidden until Stavroula supplies the text (verbatim).
   bookExcerpt: null,       // opening passage for "From the opening pages:"
-  bookScript: null,        // one sentence from the Scripts Library
+  bookScript: null,        // (superseded by the Scripts module below)
+
+  // Scripts module on the book page ("A sentence for…"). Verbatim from the book,
+  // supplied by Stavroula on 9 December 2026. Never edit, invent or paraphrase.
+  scripts: [
+    { tab: "your partner", text: "I noticed I've been making all the [meal / school / household] decisions again. Can you take ownership of this domain for the next month?" },
+    { tab: "your team", text: "This one belongs with [Name] this season. Please go to them first." },
+    { tab: "a client", text: "That falls outside what I'm able to take on right now. I can recommend [alternative] or we can revisit in [month]." },
+    { tab: "your family", text: "I understand why that looks easy from the outside. From the inside, it is one more decision my week cannot carry right now." },
+    { tab: "yourself at 2am", text: "I am building something that will not show its shape for twenty years. That is not failure. That is the timeframe of the work." },
+  ],
 };

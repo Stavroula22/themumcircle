@@ -245,3 +245,25 @@ footer .footer-url { opacity: 1; color: #B4C09E; }
 .cta-wrap.left { justify-content: flex-start; margin-top: 32px; }
 .enquiry { background: var(--cream-bg); border-top: 1px solid #E2DED3; }
 .gift-how .waitlist { margin-top: 8px; }
+
+/* (7) SCRIPTS MODULE ("A sentence for…") --------------------
+   Without JavaScript: every sentence shows, as a list. With it: ARIA tabs,
+   panels share one grid cell so switching never changes the height (CLS 0). */
+.scripts { margin: 1.8em 0 1.8em; }
+.scripts-title { font-size: var(--fs-micro); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px; }
+.scripts-tabs { display: none; }
+.scripts-for { font-family: var(--font-display); font-style: italic; color: var(--ink-soft); margin: 1.2em 0 .4em; }
+.scripts-panel .script-quote { margin-bottom: 0; }
+.js .scripts-tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 22px; border-bottom: 1px solid var(--sage-line); }
+.js .scripts-tabs button { font: inherit; font-size: .95rem; color: var(--ink-soft); background: none; border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; padding: 10px 0; cursor: pointer; }
+.js .scripts-tabs button[aria-selected="true"] { color: var(--forest); border-bottom-color: var(--forest); }
+.js .scripts-tabs button:hover { color: var(--forest); }
+.js .scripts-tabs button:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+.js .scripts-panels { display: grid; }
+.js .scripts-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 0s linear 400ms; }
+.js .scripts-panel.is-active { opacity: 1; visibility: visible; transition: opacity 400ms var(--ease), visibility 0s; }
+.js .scripts-panel .scripts-for { display: none; }
+.js .scripts-panel:focus-visible { outline: 2px solid var(--forest); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .js .scripts-panel, .js .scripts-panel.is-active { transition: none; } }
+/* Script quotes in the display face: a true italic (Jost has no italic loaded). */
+.inside-block .script-quote { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); line-height: 1.45; }

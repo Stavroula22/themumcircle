@@ -5,6 +5,25 @@ import { head, header, footer, ring, waitlistForm, esc } from "../layout.mjs";
 
 export const path = "/matrescence-os/";
 
+// Motion 7: the Scripts module. ARIA tabs. Without JavaScript every sentence is visible as a list.
+function scriptsModule(scripts) {
+  if (!scripts || !scripts.length) return "";
+  const tabs = scripts.map((s, i) =>
+    `<button type="button" role="tab" id="st-${i}" aria-controls="sp-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(s.tab)}</button>`).join("");
+  const panels = scripts.map((s, i) =>
+    `<div class="scripts-panel${i === 0 ? " is-active" : ""}" role="tabpanel" id="sp-${i}" aria-labelledby="st-${i}" tabindex="0">
+          <p class="scripts-for">For ${esc(s.tab)}:</p>
+          <blockquote class="script-quote">“${esc(s.text)}”</blockquote>
+        </div>`).join("\n        ");
+  return `<div class="scripts" data-scripts>
+        <p class="scripts-title" id="scripts-title">A sentence for…</p>
+        <div class="scripts-tabs" role="tablist" aria-labelledby="scripts-title">${tabs}</div>
+        <div class="scripts-panels">
+        ${panels}
+        </div>
+      </div>`;
+}
+
 const body = readFileSync(new URL("./matrescence-os.body.html", import.meta.url), "utf8");
 
 export function render() {
@@ -29,10 +48,7 @@ export function render() {
       </div>`
       : "<!-- Opening excerpt slot: hidden until the passage is supplied (site.js → bookExcerpt). -->",
 
-    SCRIPT: site.bookScript
-      ? `<p class="script-intro">One of them, by way of example:</p>
-        <blockquote class="script-quote">“${esc(site.bookScript)}”</blockquote>`
-      : "<!-- Script example slot: hidden until a verbatim sentence is supplied (site.js → bookScript). -->",
+    SCRIPT: scriptsModule(site.scripts),
 
     EXPECT_DELIVERY: live
       ? `<div class="expect-item">

@@ -76,9 +76,9 @@ export function render() {
         </fieldset>
 
         <fieldset class="field">
-          <!-- DRAFT COPY --><legend>Approximately how many women take maternity leave each year?</legend>
+          <!-- DRAFT COPY --><legend>Approximately how many women take maternity leave each year? <span class="hint">(optional)</span></legend>
           <div class="choice-row">
-            ${ranges.map((r, i) => `<label class="pill"><input type="radio" name="women_per_year" value="${r}"${i === 0 ? " required" : ""}> <span>${r}</span></label>`).join("\n            ")}
+            ${ranges.map((r) => `<label class="pill"><input type="radio" name="women_per_year" value="${r}"> <span>${r}</span></label>`).join("\n            ")}
           </div>
         </fieldset>
 
