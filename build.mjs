@@ -34,7 +34,8 @@ writeFileSync(join(dist, "assets/css/tmc.css"), css);
 rmSync(join(dist, "assets/css/base-from-live.css")); rmSync(join(dist, "assets/css/site.css"));
 
 for (const p of pages) {
-  const html = p.render();
+  // Internal review markers stay in the source files but are not published.
+  const html = p.render().replace(/<!-- DRAFT COPY[^>]*-->/g, "");
   if (/href="#"|href="#buy"/.test(html)) throw new Error(`Dead link on ${p.path}`);
   const out = p.path.endsWith(".html") ? join(dist, p.path) : join(dist, p.path, "index.html");
   mkdirSync(dirname(out), { recursive: true });
