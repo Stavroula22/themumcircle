@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Matrescence OS — For Olivia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    /* Fonts: self-hosted (no Google requests) */
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300; font-display: swap; src: url("/fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/jost-latin-300-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/jost-latin-400-normal.woff2") format("woff2"); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F5EFE6;
+      --ink:     #2a2318;
+      --green:   #1F3A2E;
+      --sage:    #7d8a65;
+      --brass:   #B89968;
+      --divider: #c9bfb0;
+      --ink-soft: #4a4235;
+      --brass-hover: #AD905F;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 56px 24px 72px;
+    }
+
+    /* ── Mark ── */
+    .mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .mark-ring {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--green);
+      border-radius: 50%;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .mark-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    /* ── Divider ── */
+    .rule {
+      width: 48px;
+      height: 1px;
+      background: var(--divider);
+      margin: 0 auto;
+    }
+
+    /* ── Personal greeting ── */
+    .greeting {
+      text-align: center;
+      margin: 36px auto 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    /* ── Inscription ── */
+    .inscription {
+      text-align: center;
+      margin: 18px auto 44px;
+      max-width: 440px;
+    }
+
+    .inscription p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.2rem, 3vw, 1.4rem);
+      line-height: 1.75;
+      color: var(--green);
+      letter-spacing: 0.01em;
+    }
+
+    .inscription p + p {
+      margin-top: 14px;
+    }
+
+    .inscription .sig {
+      display: block;
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Cover ── */
+    .cover-wrap {
+      margin: 0 auto 52px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      display: block;
+      box-shadow:
+        0 0 0 1px rgba(42, 35, 24, 0.06),
+        0 6px 16px rgba(42, 35, 24, 0.08),
+        0 18px 40px rgba(42, 35, 24, 0.06);
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 16px 42px;
+      background: var(--brass);
+      color: var(--green);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 220ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta:hover   { background: var(--brass-hover); }
+    .cta:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+    /* ── Footer note ── */
+    .footer-note {
+      margin-top: 56px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Fade-in ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mark        { animation: fadeUp 0.7s ease both; animation-delay: 0.05s; }
+    .rule        { animation: fadeUp 0.7s ease both; animation-delay: 0.15s; }
+    .greeting    { animation: fadeUp 0.7s ease both; animation-delay: 0.25s; }
+    .inscription { animation: fadeUp 0.7s ease both; animation-delay: 0.38s; }
+    .cover-wrap  { animation: fadeUp 0.8s ease both; animation-delay: 0.52s; }
+    .cta-wrap    { animation: fadeUp 0.7s ease both; animation-delay: 0.68s; }
+    .footer-note { animation: fadeUp 0.6s ease both; animation-delay: 0.8s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 400px) {
+      body { padding: 44px 22px 60px; }
+      .cover-wrap { max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TMC mark -->
+  <div class="mark">
+    <div class="mark-ring"></div>
+    <span class="mark-text">The Mum Circle</span>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Personal greeting -->
+  <p class="greeting">For Olivia</p>
+
+  <!-- Inscription -->
+  <div class="inscription">
+    <p>
+      You said no one is actually doing it all.<br>
+      You were right — and this is the structure underneath that truth.
+    </p>
+    <p>
+      A private copy —<br>
+      before it had a price attached.
+    </p>
+    <span class="sig">— Stavroula</span>
+  </div>
+
+  <!-- Book cover -->
+  <div class="cover-wrap">
+    <img src="cover.jpg" alt="The Matrescence OS">
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a class="cta" id="open-copy" href="f-74e5c702d06d/matrescence-os.pdf" target="_blank" rel="noopener">
+      Open the book
+    </a>
+  </div>
+
+  <!-- Footer note -->
+  <p class="footer-note">The Mum Circle &nbsp;·&nbsp; Private copy</p>
+
+  <!-- Open receipt for Stavroula: records only "page opened" and "download clicked", with the time.
+       No cookies, no identifiers. Netlify Forms (form "gift-opened"); link previews are not counted. -->
+  <form name="gift-opened" data-netlify="true" netlify-honeypot="hp_field" hidden>
+    <input type="hidden" name="form-name" value="gift-opened">
+    <input name="page"><input name="event"><input name="hp_field">
+  </form>
+  <script>
+    (function () {
+      function send(event) {
+        try {
+          fetch("/", { method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ "form-name": "gift-opened", page: "olivia", event: event }).toString() });
+        } catch (e) {}
+      }
+      send("page_view");
+      var a = document.getElementById("open-copy");
+      if (a) a.addEventListener("click", function () { send("download_click"); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- TEMPLATE for private gift pages (first used for /codie/).
+     To make a new one:
+       1. Copy this file to static/<name>/index.html and replace every {{…}} placeholder.
+       2. Copy the book cover to static/<name>/cover.jpg.
+       3. Make an unguessable folder (e.g. f-<12 random hex characters>) inside static/<name>/
+          and put matrescence-os.pdf in it; use that folder name for {{FILE_DIR}}.
+       4. Add "/<name>/*  X-Robots-Tag: noindex, nofollow" to static/_headers.
+       5. Never add the page to the sitemap or link to it from any other page.
+     Built in: self-hosted fonts, AA contrast, ring drawn on load (static under reduced motion),
+     open receipt via the gift-opened Netlify form (page_view and download_click only, no cookies). -->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Matrescence OS — For {{NAME}}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300; font-display: swap; src: url("/fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/jost-latin-300-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/jost-latin-400-normal.woff2") format("woff2"); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F5EFE6;
+      --ink:     #2a2318;
+      --green:   #1F3A2E;
+      --ink-soft:#4a4235;
+      --brass:   #B89968;
+      --brass-hover: #AD905F;
+      --divider: #c9bfb0;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body { background: var(--cream); color: var(--ink); font-family: 'Jost', sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
+
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 56px 24px 72px; }
+
+    /* ── Mark: the approved open ring, drawn once ── */
+    .mark { display: flex; flex-direction: column; align-items: center; margin-bottom: 48px; }
+    .mark svg { width: 36px; height: 36px; color: var(--green); margin-bottom: 10px; }
+    .mark-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 0.78rem; letter-spacing: 0.24em; color: var(--ink-soft); text-transform: uppercase; }
+
+    .rule { width: 48px; height: 1px; background: var(--divider); margin: 0 auto; }
+
+    /* ── Eyebrow + headline ── */
+    .greeting { text-align: center; margin: 36px auto 10px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 0.78rem; letter-spacing: 0.32em; color: var(--ink-soft); text-transform: uppercase; }
+    h1 { text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.2rem, 7vw, 3rem); line-height: 1.1; color: var(--green); }
+
+    /* ── Inscription ── */
+    .inscription { text-align: center; margin: 26px auto 44px; max-width: 460px; }
+    .inscription p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(1.2rem, 3vw, 1.4rem); line-height: 1.7; color: var(--green); letter-spacing: 0.01em; }
+    .inscription p + p { margin-top: 14px; }
+    .inscription .sig { display: block; margin-top: 26px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 1.05rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+
+    /* ── Cover ── */
+    .cover-wrap { margin: 0 auto 52px; width: 100%; max-width: 280px; }
+    .cover-wrap img { width: 100%; height: auto; display: block; box-shadow: 0 0 0 1px rgba(42,35,24,0.06), 0 6px 16px rgba(42,35,24,0.08), 0 18px 40px rgba(42,35,24,0.06); }
+
+    /* ── CTA: brass fill, darkens on hover, nothing moves. Forest text keeps AA contrast. ── */
+    .cta-wrap { margin-top: 8px; text-align: center; }
+    .cta { display: inline-block; padding: 18px 42px; background: var(--brass); color: var(--green); font-family: 'Jost', sans-serif; font-weight: 400; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background-color 220ms ease; -webkit-tap-highlight-color: transparent; }
+    .cta:hover { background: var(--brass-hover); }
+    .cta:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .private-line { margin-top: 18px; font-size: 0.86rem; color: var(--ink-soft); text-align: center; }
+
+    .footer-note { margin-top: 56px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.9rem; color: var(--ink-soft); letter-spacing: 0.02em; }
+
+    /* ── Motion: visible without JavaScript; hidden-before-reveal only under .js ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes accent { to { opacity: .55; } }
+    .js .mark .r-main { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2200ms cubic-bezier(0.45, 0.05, 0.35, 1) 150ms forwards; }
+    .js .mark .r-accent { opacity: 0; animation: accent 900ms var(--ease) 2100ms forwards; }
+    .js .seq { opacity: 0; animation: fadeUp 900ms var(--ease) forwards; }
+    .js .d1 { animation-delay: .30s; } .js .d2 { animation-delay: .45s; } .js .d3 { animation-delay: .60s; }
+    .js .d4 { animation-delay: .75s; } .js .d5 { animation-delay: .90s; } .js .d6 { animation-delay: 1.05s; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .mark .r-main { animation: none; stroke-dashoffset: 0; }
+      .js .mark .r-accent { animation: none; opacity: .55; }
+      .js .seq { animation: none; opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 400px) { body { padding: 44px 22px 60px; } .cover-wrap { max-width: 240px; } }
+  </style>
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+  <div class="mark">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+      <path class="r-main" pathLength="1" d="M 32 10 C 44.5 10, 54 19.5, 54 32 C 54 44, 44.5 54, 32 54 C 19.5 54, 10 44.5, 10 32 C 10 20, 19 11, 30 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="r-accent" d="M 13 24 C 15 19, 19 14, 25 11" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.55"/>
+    </svg>
+    <span class="mark-text">The Mum Circle</span>
+  </div>
+
+  <div class="rule seq d1"></div>
+
+  <p class="greeting seq d1">{{EYEBROW}}</p>
+  <h1 class="seq d2">{{HEADLINE}}</h1>
+
+  <div class="inscription seq d3">
+    {{BODY_PARAGRAPHS — one <p> per paragraph}}
+    <span class="sig">— Stavroula</span>
+  </div>
+
+  <div class="cover-wrap seq d4">
+    <img src="cover.jpg" alt="The Matrescence OS, by Stavroula Sarri" width="800" height="1132">
+  </div>
+
+  <div class="cta-wrap seq d5">
+    <a class="cta" id="open-copy" href="{{FILE_DIR}}/matrescence-os.pdf" target="_blank" rel="noopener">{{BUTTON}}</a>
+    <p class="private-line">{{SMALL_LINE}}</p>
+  </div>
+
+  <p class="footer-note seq d6">The Mum Circle &nbsp;·&nbsp; Private copy</p>
+
+  <!-- Open receipt for Stavroula: records only "page opened" and "download clicked", with the time.
+       No cookies, no identifiers, nothing she types. Uses Netlify Forms (form "gift-opened"),
+       so link previews in messaging apps (which do not run scripts) are not counted. -->
+  <form name="gift-opened" data-netlify="true" netlify-honeypot="hp_field" hidden>
+    <input type="hidden" name="form-name" value="gift-opened">
+    <input name="page"><input name="event"><input name="hp_field">
+  </form>
+  <script>
+    (function () {
+      function send(event) {
+        try {
+          fetch("/", { method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ "form-name": "gift-opened", page: "{{slug}}", event: event }).toString() });
+        } catch (e) {}
+      }
+      send("page_view");
+      var a = document.getElementById("open-copy");
+      if (a) a.addEventListener("click", function () { send("download_click"); });
+    })();
+  </script>
+</body>
+</html>

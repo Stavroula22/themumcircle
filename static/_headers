@@ -8,3 +8,12 @@
   X-Robots-Tag: noindex
 /files/*
   X-Robots-Tag: noindex, nofollow
+# Private gift pages and their files: never indexed
+/sandra/*
+  X-Robots-Tag: noindex, nofollow
+/nineveh/*
+  X-Robots-Tag: noindex, nofollow
+/olivia/*
+  X-Robots-Tag: noindex, nofollow
+/codie/*
+  X-Robots-Tag: noindex, nofollow
