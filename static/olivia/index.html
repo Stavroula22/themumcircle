@@ -165,6 +165,19 @@
     .cta:hover   { background: var(--brass-hover); }
     .cta:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
+    /* ── Second button: quieter than the first (brass stays the main action) ── */
+    .pass-on { margin-top: 40px; text-align: center; }
+    .pass-on-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.15rem;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+    .cta.cta-secondary { background: transparent; color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .cta.cta-secondary:hover { background: rgba(31, 58, 46, 0.06); }
+
     /* ── Footer note ── */
     .footer-note {
       margin-top: 56px;
@@ -235,10 +248,16 @@
     </a>
   </div>
 
+  <!-- Second copy, to pass on: same private PDF, saved under a gift filename -->
+  <div class="pass-on">
+    <p class="pass-on-line">And one for a friend who's expecting.</p>
+    <a class="cta cta-secondary" id="pass-on" href="f-74e5c702d06d/matrescence-os.pdf" download="The Matrescence OS - a gift.pdf">A copy to pass on</a>
+  </div>
+
   <!-- Footer note -->
   <p class="footer-note">The Mum Circle &nbsp;·&nbsp; Private copy</p>
 
-  <!-- Open receipt for Stavroula: records only "page opened" and "download clicked", with the time.
+  <!-- Click receipt for Stavroula: records only which button was clicked, with the time.
        No cookies, no identifiers. Netlify Forms (form "gift-opened"); link previews are not counted. -->
   <form name="gift-opened" data-netlify="true" netlify-honeypot="hp_field" hidden>
     <input type="hidden" name="form-name" value="gift-opened">
@@ -253,9 +272,10 @@
             body: new URLSearchParams({ "form-name": "gift-opened", page: "olivia", event: event }).toString() });
         } catch (e) {}
       }
-      send("page_view");
       var a = document.getElementById("open-copy");
-      if (a) a.addEventListener("click", function () { send("download_click"); });
+      if (a) a.addEventListener("click", function () { send("open_copy_click"); });
+      var b = document.getElementById("pass-on");
+      if (b) b.addEventListener("click", function () { send("pass_on_click"); });
     })();
   </script>
 </body>
